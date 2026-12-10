@@ -13,8 +13,7 @@ read unchanged.
     directory = public_base.assemble("posttrained_seeds43-45", "/path/to/checkpoints")
     model = public_base.load(directory)          # needs the package of https://github.com/NVlabs/alpamayo2-edge
 
-The weight repository is private: log in on an account that has access (``hf auth login``, with older versions of
-huggingface_hub ``huggingface-cli login``) or set ``HF_TOKEN``. ``FLOWRDM_DRIVING_WEIGHTS`` or ``--weights`` names
+The weight repository is public: downloading from it needs no login. ``FLOWRDM_DRIVING_WEIGHTS`` or ``--weights`` names
 another repository with the folder ``driving/``. Downloading needs the package ``huggingface_hub``.
 """
 

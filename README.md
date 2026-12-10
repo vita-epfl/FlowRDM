@@ -200,7 +200,7 @@ environment steps: 33.3 for PPO, 33.9 for FPO++ and **36.7** for FlowRDM, which 
 
 ## Released weights
 
-The trained weights are in one Hugging Face model repository, `epfl-vita/flowrdm-weights` (188 GB), with one folder per
+The trained weights are in one Hugging Face model repository, [`epfl-vita/flowrdm-weights`](https://huggingface.co/epfl-vita/flowrdm-weights) (188 GB), with one folder per
 part. Each folder has a card and a `manifest.json` with the size and SHA256 of every file; the code of the part downloads the files (`weights.py` with the commands `list`,
 `download` and `check`), loads them and repeats the reported evaluation. The driving policy of the paper is not
 public; the driving row holds the post-training of the public Alpamayo2-Edge, whose results are not in the paper.
@@ -212,7 +212,7 @@ public; the driving row holds the post-training of the public Alpamayo2-Edge, wh
 | Robot control | Motion tracking: the 84 checkpoints of the table (FlowRDM, FPO++ and PPO on seven motions, three seeds). Manipulation: 30 fine-tuned policies (FlowRDM and the FPO++ re-run on five tasks, three seeds) | 4.9 GB | `robot/` | [`robot/README.md`](robot/README.md#weights-of-the-papers-runs) |
 | Closed-loop driving | The trajectory expert of the public Alpamayo2-Edge post-trained with FlowRDM, the average of three seeds: two checkpoints (AlpaSim score on the official suite 0.947 and 0.953, base model 0.922) and two trained without the scenarios of that suite | 4.1 GB | `driving/` | [`driving/README.md`](driving/README.md#post-training-of-the-public-alpamayo2-edge) |
 
-The repository is private: log in with `hf auth login` or set `HF_TOKEN`.
+The repository is public: downloading from it needs no login.
 
 ## Repository
 

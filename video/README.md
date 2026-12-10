@@ -128,8 +128,8 @@ repository:
 ## Released weights
 
 Three post-trained models of the paper are in the folder `video/` of the weights repository `epfl-vita/flowrdm-weights` on the Hugging Face
-Hub (`--repo` or `FLOWRDM_VIDEO_WEIGHTS` names another one). The repository is private: log in with `hf auth login` or
-set `HF_TOKEN`. [`weights.json`](weights.json) is the manifest of that folder: every file with its size and
+Hub (`--repo` or `FLOWRDM_VIDEO_WEIGHTS` names another one). The repository is public: downloading from it needs no login.
+[`weights.json`](weights.json) is the manifest of that folder: every file with its size and
 sha256, and per model the base model with the revision it was trained from.
 
 | Model | Result of the paper | Files | Base model |
@@ -139,7 +139,7 @@ sha256, and per model the base model with the revision it was trained from.
 | `cosmos3_super` | Cosmos3-Super + FlowRDM, three runs averaged: 64.16 ± 0.48, best of eight 67.87 | `cosmos3_super/averaged/transformer/`, 128.0 GB: the transformer in the layout of the base model's `transformer` folder | `nvidia/Cosmos3-Super` |
 
 ```bash
-# in video/, with huggingface_hub installed and an access token for the weights repository
+# in video/, with huggingface_hub installed
 python weights.py list
 python weights.py download wan22_release cosmos3_nano --out <weights>     # compares every file with weights.json
 python weights.py check wan22_release cosmos3_nano --out <weights>        # the same comparison without the network

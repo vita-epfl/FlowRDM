@@ -144,7 +144,7 @@ for DiffusionART and 0.408 for DiffusionNFT.
 
 The policies of the FlowRDM rows above are released as LoRA adapters of the base model's transformer in the PEFT format,
 one folder per recipe, each at the update of the reported evaluation. They are in the folder `image/` of the Hugging Face model
-repository `epfl-vita/flowrdm-weights`. The repository is private: log in with `hf auth login` or set `HF_TOKEN`.
+repository `epfl-vita/flowrdm-weights`. The repository is public: downloading from it needs no login.
 
 | Adapter | Base model | Recipe | Updates | Evaluation |
 |---|---|---|---|---|

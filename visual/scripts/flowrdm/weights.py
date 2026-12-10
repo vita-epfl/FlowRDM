@@ -10,8 +10,7 @@ configs/flowrdm/, in the folder image/ of the Hugging Face model repository REPO
 FLOWRDM_IMAGE_WEIGHTS). The manifest.json of that folder holds, per adapter, the recipe, the base model revision, the
 sampler of the evaluation and the evaluation that the training run stored, and per file the size and the SHA256. A download
 goes to <dir>/<name>/ (default dir: ./weights) with the manifest next to the folders, and every file is checked against
-the manifest. The script needs huggingface_hub only. The repository is private: log in first (`hf auth login`) or set
-HF_TOKEN.
+the manifest. The script needs huggingface_hub only. The repository is public: downloading from it needs no login.
 """
 
 from __future__ import annotations
@@ -187,7 +186,7 @@ def main(argv=None):
             raise
         except Exception as exc:  # huggingface_hub raises its own error types; say what usually helps
             raise WeightsError(f"cannot read {args.repository}: {type(exc).__name__}: {exc}\n"
-                               "The repository is private: log in with `hf auth login` or set HF_TOKEN.") from exc
+                               "If the repository is private, log in with `hf auth login` or set HF_TOKEN.") from exc
         for name, folder in folders.items():
             print(f"{name}: {folder.resolve()} (checked against the manifest of commit {commit})")
         return 0

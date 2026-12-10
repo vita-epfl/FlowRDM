@@ -26,8 +26,7 @@ In Python (with ``robot/`` on the path), ``tracking_checkpoint`` reads a trackin
 builds a manipulation policy with the classes of fpo-control; it follows ``load_policy`` of
 ``manipulation_experiments/eval_checkpoint.py`` of amazon-far/fpo-control at commit 8f460e4.
 
-The repository is private: log in on an account that has access (``hf auth login``, with older versions of
-huggingface_hub ``huggingface-cli login``) or set ``HF_TOKEN``. ``FLOWRDM_ROBOT_WEIGHTS`` or ``--repository`` names
+The repository is public: downloading from it needs no login. ``FLOWRDM_ROBOT_WEIGHTS`` or ``--repository`` names
 another repository with this folder. Downloading needs the package ``huggingface_hub``.
 """
 

@@ -153,9 +153,7 @@ A training run takes about 14 minutes on 8 GPUs, or about 22 minutes on 4.
 The folder `driving/` of the weight repository
 [`epfl-vita/flowrdm-weights`](https://huggingface.co/epfl-vita/flowrdm-weights) on the Hugging Face Hub holds the four checkpoints of the tables. Each is one file of 1.03 GB, the shard `00001.safetensors` of the
 public checkpoint with its 237 expert tensors post-trained and its six backbone tensors as in the base; `manifest.json`
-lists the files with their sha256, and those of the base revision. The repository is private; the command below needs
-a login on an account that has access (`hf auth login`, with older versions of huggingface_hub `huggingface-cli
-login`, or `HF_TOKEN`).
+lists the files with their sha256, and those of the base revision. The repository is public: downloading from it needs no login.
 
 ```bash
 pip install huggingface_hub safetensors                      # after the setup below

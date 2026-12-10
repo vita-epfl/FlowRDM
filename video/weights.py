@@ -3,8 +3,7 @@
 The weights are in the folder ``video/`` of a Hugging Face model repository; the ``manifest.json`` of the folder is ``weights.json`` of this folder: per
 model its base model with the revision it was trained from, the recipe and the licence, and every file with its size
 and sha256. The repository is ``REPOSITORY``; ``--repo`` or the environment variable ``FLOWRDM_VIDEO_WEIGHTS`` names
-another one with this folder (``<owner>/<name>``). It is private: huggingface_hub reads the access token from its usual places
-(``hf auth login``, ``HF_TOKEN``).
+another one with this folder (``<owner>/<name>``). It is public: downloading from it needs no login.
 
     python weights.py list
     python weights.py download wan22_release cosmos3_nano cosmos3_super --out <weights> [--repo <owner>/<name>] [--revision <commit>]

@@ -121,8 +121,7 @@ show the values of each task.
 The folder `robot/` of the weight repository
 [`epfl-vita/flowrdm-weights`](https://huggingface.co/epfl-vita/flowrdm-weights) on the Hugging Face Hub holds the policies of
 both tables, 4.9 GB, as run folders of the recipes: a downloaded file is where
-the recipes read it. The repository is private; the commands below need a login on an account that has access
-(`hf auth login`, with older versions of huggingface_hub `huggingface-cli login`, or `HF_TOKEN`). The card of
+the recipes read it. The repository is public: downloading from it needs no login. The card of
 the folder lists the terms of the simulators, motion data and base policies that the policies were trained with.
 
 | Part | Files | Policies |
