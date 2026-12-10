@@ -11,7 +11,7 @@ Text-to-image &nbsp;·&nbsp; Video &nbsp;·&nbsp; Closed-loop driving &nbsp;·&n
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 
-[**Method**](#method) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**Results**](#results) &nbsp;·&nbsp; [**Weights**](#released-weights) &nbsp;·&nbsp; [**Repository**](#repository)
+[**Method**](#method) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**Results**](#results) &nbsp;·&nbsp; [**Weights**](#released-weights) &nbsp;·&nbsp; [**Project page**](https://alan-lanfeng.github.io/FlowRDM-website/)
 
 <br/>
 
