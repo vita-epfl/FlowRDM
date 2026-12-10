@@ -6,6 +6,7 @@
 
 Text-to-image &nbsp;·&nbsp; Video &nbsp;·&nbsp; Closed-loop driving &nbsp;·&nbsp; Robot control
 
+[![Paper: PDF](https://img.shields.io/badge/Paper-PDF-B31B1B?style=flat-square)](assets/paper/FlowRDM_arxiv.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-216573?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
