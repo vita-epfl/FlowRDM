@@ -1,0 +1,16 @@
+# SD3.5-Medium, four rewards (GenEval, PickScore, CLIPScore, HPSv2.1 with equal weights): FlowRDM (Figure 1, Section 5.1).
+extends: ["../paper/image/sd3_geneval_art.yaml", "../paper/image/sd3_multireward_rewards.yaml", "_sd3.yaml"]
+name: sd3_multireward_flowrdm
+algorithm:
+  options:
+    multi_reward_advantage:
+      weights: {geneval: 0.25, pickscore: 0.25, clipscore: 0.25, hpsv2: 0.25}
+      score_space: fixed_normalized
+      eps: 0.0001
+      renormalize_combined: false
+training:
+  max_updates: 500
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_multireward_flowrdm
+  checkpoint_every: 100
+  checkpoint_at_updates: [500]

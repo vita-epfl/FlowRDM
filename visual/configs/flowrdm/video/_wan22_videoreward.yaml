@@ -1,0 +1,71 @@
+# Fragment: Wan2.2-TI2V-5B text-to-video with the VideoReward reward (the first text-to-video experiment of the
+# paper): model, reward, prompts, optimizer and evaluation shared by the four methods. 81 frames at 480 x 832, a
+# 16-step sampler with shift 5, no classifier-free guidance; evaluation on 100 held-out prompts with a 30-step sampler
+# and one noise seed.
+task: t2v
+seed: 44
+model:
+  name: wan22_t2v
+  checkpoint: ${WAN22_MODEL}
+  revision: ${WAN22_REVISION}
+  options:
+    native_root: ${DANCEGRPO_ROOT}
+    finetune: {mode: full}
+    gradient_checkpointing: true
+    allow_tf32: true
+    ffmpeg: ffmpeg
+    ffprobe: ffprobe
+    cfg_scale: null
+    decode_batch: 4
+    decode_bf16: true
+    mp4_workers: 4
+reward:
+  name: video_reward
+  checkpoint: ${VIDEO_REWARD_MODEL}
+  revision: 4f26600130683e6f1de9f5d463887f28e8ef995c
+  normalization: fixed
+  weights: {VQ: 0.2, MQ: 0.1, TA: 0.7}
+  options:
+    backbone: ${VIDEO_REWARD_BACKBONE}
+data:
+  manifest: ${WAN22_TRAIN_MANIFEST}
+  sha256: ${WAN22_TRAIN_SHA256}
+  shuffle: true
+  sampler_seed: 1237
+  drop_last: true
+sampling:
+  steps: 16
+  prompts_per_rollout: 32
+  microbatch: 8
+  guidance_scale: 1.0
+  height: 480
+  width: 832
+  frames: 81
+  fps: 24.0
+  options:
+    shift: 5.0
+training:
+  learning_rate: 0.00001
+  optimizer: adamw
+  betas: [0.9, 0.999]
+  epsilon: 0.00000001
+  grad_clip: 1.0
+  precision: bf16
+  microbatch: 4
+  weight_decay: 0.0001
+evaluation:
+  manifest: ${WAN22_EVAL_MANIFEST}
+  manifest_sha256: ${WAN22_EVAL_SHA256}
+  every_updates: 20
+  sampling_steps: 30
+  shift: 5.0
+  seed: 312
+  fps: 24.0
+  reward_fps: 4.0
+  height: 480
+  width: 832
+  retain_all: true
+runtime:
+  device: cuda
+  distributed: fsdp
+  log: jsonl

@@ -1,0 +1,90 @@
+# Fragment: Wan2.2-TI2V-5B at the setting of its release (121 frames at 1280 x 704, 50 UniPC steps with shift 5,
+# guidance 5 with the release's negative prompt) for the rollouts and the evaluation. Reward: HPSv3 on eight frames
+# with the content-free prompt and with the video's prompt, and the text alignment of VideoReward, each in units of
+# its standard deviation among base-model samples of one prompt. 64 prompts with 16 samples per rollout, four updates
+# per rollout, 128 GPUs. Prompts: Movie Gen Video Bench through the prompt extension of the release (875 for training,
+# 128 for evaluation; video/wan22_release).
+task: t2v
+seed: 42
+model:
+  name: wan22_t2v
+  checkpoint: ${WAN22_MODEL}
+  revision: ${WAN22_REVISION}
+  options:
+    native_root: ${DANCEGRPO_ROOT}
+    finetune: {mode: full}
+    gradient_checkpointing: true
+    allow_tf32: true
+    ffmpeg: ffmpeg
+    ffprobe: ffprobe
+    cfg_scale: 5.0
+    rollout_sampler: unipc
+    fp32_stream: true
+    noise_fp32: true
+    mp4_crf: 10
+    decode_batch: 1
+    mp4_workers: 8
+reward:
+  name: video_multi
+  checkpoint: ${VIDEO_REWARD_MODEL}
+  revision: 4f26600130683e6f1de9f5d463887f28e8ef995c
+  normalization: fixed
+  weights: {HPG: 0.5, HPS: 0.5, TA: 1.0, VQ: 0.0, MQ: 0.0}
+  options:
+    backbone: ${VIDEO_REWARD_BACKBONE}
+    hpsv3: ${HPSV3_MODEL}
+    hpsv3_base: ${HPSV3_BASE}
+    norm:
+      HPG: [3.668, 0.684]
+      HPS: [8.246, 0.728]
+      TA: [5.982, 0.965]
+      VQ: [3.446, 0.682]
+      MQ: [1.622, 0.575]
+data:
+  manifest: ${WAN22_RELEASE_TRAIN_MANIFEST}
+  sha256: ${WAN22_RELEASE_TRAIN_SHA256}
+  shuffle: true
+  sampler_seed: 1237
+  drop_last: true
+sampling:
+  steps: 50
+  prompts_per_rollout: 64
+  samples_per_prompt: 16
+  microbatch: 4
+  guidance_scale: 1.0
+  height: 704
+  width: 1280
+  frames: 121
+  fps: 24.0
+  options:
+    shift: 5.0
+    train_timestep_count: 7
+    train_timestep_pool: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+training:
+  learning_rate: 0.00001
+  optimizer: adamw
+  betas: [0.9, 0.999]
+  epsilon: 0.00000001
+  grad_clip: 1.0
+  precision: bf16
+  microbatch: 1
+  weight_decay: 0.0001
+  max_updates: 24
+evaluation:
+  manifest: ${WAN22_RELEASE_EVAL_MANIFEST}
+  manifest_sha256: ${WAN22_RELEASE_EVAL_SHA256}
+  every_updates: 8
+  sampler: unipc
+  sampling_steps: 50
+  shift: 5.0
+  seed: 312
+  fps: 24.0
+  reward_fps: 4.0
+  height: 704
+  width: 1280
+  retain_all: true
+runtime:
+  device: cuda
+  distributed: fsdp
+  log: jsonl
+  checkpoint_every: 8

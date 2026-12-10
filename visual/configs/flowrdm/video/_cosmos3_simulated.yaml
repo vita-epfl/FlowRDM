@@ -1,0 +1,73 @@
+# Fragment: Cosmos3 video-to-video on simulated clips (tab. "Post-training of Cosmos3 on simulated clips"): 336 clips
+# of 117 frames at 1280 x 720 with 21 input frames (6 latent frames); the reward is the Physics-IQ score against the
+# simulated continuation; 64 inputs with 16 samples per rollout, four updates per rollout, 128 GPUs.
+task: t2v
+seed: 42
+model:
+  name: cosmos3
+  checkpoint: ${COSMOS3_MODEL}
+  revision: ${COSMOS3_REVISION}
+  options:
+    finetune: {mode: full}
+    gradient_checkpointing: true
+    allow_tf32: true
+    ffmpeg: ffmpeg
+    ffprobe: ffprobe
+    cfg_scale: 3.0
+    cond_latent_frames: 6
+    decode_batch: 1
+    mp4_workers: 0
+reward:
+  name: physics
+  checkpoint: ${COSMOS3_REFERENCE}
+  revision: ${COSMOS3_REFERENCE_REVISION}
+  normalization: raw
+  weights: {continuation: 1.0}
+  options:
+    manifest: ${COSMOS3_TRAIN_MANIFEST}
+    threshold: 10
+data:
+  manifest: ${COSMOS3_TRAIN_MANIFEST}
+  sha256: ${COSMOS3_TRAIN_SHA256}
+  shuffle: true
+  sampler_seed: 1237
+  drop_last: true
+sampling:
+  steps: 16
+  prompts_per_rollout: 64
+  samples_per_prompt: 16
+  microbatch: 4
+  guidance_scale: 1.0
+  height: 720
+  width: 1280
+  frames: 117
+  fps: 24.0
+  options:
+    shift: 4.75
+    train_timestep_count: 9
+    train_timestep_pool: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+training:
+  learning_rate: 0.00001
+  optimizer: adamw
+  betas: [0.9, 0.999]
+  epsilon: 0.00000001
+  grad_clip: 1.0
+  precision: bf16
+  microbatch: 1
+  weight_decay: 0.0
+evaluation:
+  every_updates: 0
+  sampler: unipc
+  sampling_steps: 50
+  shift: 4.75
+  seed: 42
+  fps: 24.0
+  reward_fps: 4.0
+  height: 720
+  width: 1280
+  retain_all: true
+runtime:
+  device: cuda
+  distributed: fsdp
+  log: jsonl
+  checkpoint_keep: 2

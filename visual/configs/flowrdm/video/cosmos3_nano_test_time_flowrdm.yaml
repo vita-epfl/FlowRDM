@@ -1,0 +1,44 @@
+# Cosmos3-Nano at test time, 6 updates: FlowRDM (Gaussian kernel on the latent entries and on the hidden states after
+# block 18 of 36 at noise levels 0.5 and 0.9).
+extends: _cosmos3_test_time.yaml
+name: cosmos3_nano_test_time_flowrdm
+algorithm:
+  name: diffusionart
+  options:
+    restore_zero_signal: true
+    covariance:
+      reduction: unbiased
+      direction_mode: historical
+      scale_mode: unit_normalized_covariance
+      guidance_gain: 1.0
+      zero_signal_mode: exact
+    loss:
+      loss_space: velocity_linear_sigma
+      direction_normalization: rms
+      mask_space: velocity
+      velocity_mask_metric: scheduler_reference_metric
+      corrective_mask_enabled: true
+      q2_reference_sde_noise_level: 0.8
+      q2_reference_kl_threshold: 0.00001
+    flowrdm:
+      representation:
+        - {stream: latent, weight: 0.3333}
+        - {stream: latent, grid: 6, segments: 4, weight: 0.3333}
+        - {stream: latent, grid: 6, segments: 1, weight: 0.3334}
+        - {stream: video, block: 18, noise_level: 0.5, weight: 0.25}
+        - {stream: video, block: 18, noise_level: 0.9, weight: 0.25}
+        - {stream: video, block: 18, noise_level: 0.5, grid: 3, segments: 4, weight: 0.25}
+        - {stream: video, block: 18, noise_level: 0.9, grid: 3, segments: 4, weight: 0.25}
+      kernel: gaussian
+      bandwidth_multiplier: 0.5
+      witness_regularization: 3.0
+      train_steps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      train_samples_per_group: 8
+      video_stream: {precision: bf16, smooth: 4, match_spectrum: true, remove_frame_mean: true, feature_chunk: 2}
+      velocity_penalty: {target: 0.12, weight: 1.0, weight_min: 0.05, weight_max: 64.0, factor: 1.5}
+    flow_matching: {weight: 0.01, every: 2, path: "${COSMOS3_BASE_SAMPLES}"}
+training:
+  max_updates: 6
+runtime:
+  output_dir: ${PAPER_VIDEO_OUTPUT_ROOT}/cosmos3_nano_test_time_flowrdm
+  checkpoint_every: 6

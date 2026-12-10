@@ -1,0 +1,9 @@
+# SD3.5-Medium, GenEval reward, design-space study (Table 1): latent, Gaussian kernel.
+extends: ../sd3_geneval_flowrdm.yaml
+name: sd3_geneval_study_latent_gaussian
+algorithm:
+  options:
+    flowrdm:
+      representation: [{stream: latent}]
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_study_latent_gaussian

@@ -1,0 +1,13 @@
+# FPO++: the configuration of its authors for fine-tuning with sparse rewards (per-sample ratio, clip 0.01, symmetric
+# trust region of PPO, Huber loss with delta 1) and their learning rate; the advantage of Flow-GRPO.
+method: fpo
+fpo_clip: 0.01
+fpo_huber_delta: 1.0
+advantage_clip: 5.0
+updates: 101
+rows_per_update: 256
+learning_rate: 1.0e-5
+warmup: 0.04
+min_learning_rate: 0.01
+weight_decay: 0.1
+grad_clip: 1.0

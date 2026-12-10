@@ -1,0 +1,9 @@
+# SD3.5-Medium, GenEval reward, design-space study (Table 1): forward process (regression on re-noised final samples).
+extends: text_image_latent_gaussian.yaml
+name: sd3_geneval_study_forward_process
+algorithm:
+  options:
+    flowrdm:
+      gradient_path: forward_process
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_study_forward_process

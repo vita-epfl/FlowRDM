@@ -1,0 +1,20 @@
+# Fragment: FlowRDM on FLUX.1-dev, the options shared by the FLUX recipes of the paper.
+# The representation reads the image-stream hidden states of the frozen transformer at double-stream blocks 8 and 12 on the
+# final sample re-noised to 0.5, pooled to 16 x 16 tokens. Each entry is pulled back on its own and scaled before the two are
+# averaged. The direction is trained at the first six of ten sampler states of half of the samples of each group.
+algorithm:
+  options:
+    flowrdm:
+      representation:
+        - {stream: image, block: 8, noise_level: 0.5, grid: 16}
+        - {stream: image, block: 12, noise_level: 0.5, grid: 16}
+      normalize_entries: true
+      kernel: gaussian
+      bandwidth_multiplier: 0.6
+      sampler_noise: 0.7
+      train_steps: [0, 1, 2, 3, 4, 5]
+      train_samples_per_group: 12
+sampling:
+  steps: 10
+  options:
+    train_timesteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

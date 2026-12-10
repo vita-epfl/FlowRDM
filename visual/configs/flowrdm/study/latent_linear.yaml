@@ -1,0 +1,10 @@
+# SD3.5-Medium, GenEval reward, design-space study (Table 1): latent, linear kernel (the ART direction).
+extends: ../sd3_geneval_flowrdm.yaml
+name: sd3_geneval_study_latent_linear
+algorithm:
+  options:
+    flowrdm:
+      representation: [{stream: latent}]
+      kernel: linear
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_study_latent_linear

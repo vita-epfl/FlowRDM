@@ -1,0 +1,21 @@
+# Fragment: the four rewards (GenEval, PickScore, CLIPScore, HPSv2.1 with equal weights) on FLUX.1-dev.
+extends: ../paper/image/sd3_multireward_rewards.yaml
+assets:
+  snapshots:
+    - env: FLUX_MODEL
+      repo_id: black-forest-labs/FLUX.1-dev
+      revision: 3de623fc3c33e44ffbe2bad470d0f45bccf2eb21
+    - env: PICKSCORE_MODEL
+      repo_id: yuvalkirstain/PickScore_v1
+      revision: a4e4367c6dfa7288a00c550414478f865b875800
+    - env: PICKSCORE_PROCESSOR
+      repo_id: laion/CLIP-ViT-H-14-laion2B-s32B-b79K
+      revision: 1c2b8495b28150b8a4922ee1c8edee224c284c0c
+    - env: CLIP_MODEL
+      repo_id: openai/clip-vit-large-patch14
+      revision: 32bd64288804d66eefd0ccbe215aa642df71cc41
+    - env: HPS_MODEL
+      repo_id: xswu/HPSv2
+      revision: 697403c78157020a1ae59d23f111aa58ced35b0a
+      allow_patterns:
+        - HPS_v2.1_compressed.pt

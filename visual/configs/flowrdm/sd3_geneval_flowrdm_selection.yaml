@@ -1,0 +1,9 @@
+# SD3.5-Medium, GenEval reward: FlowRDM with group selection (Table 1).
+extends: sd3_geneval_flowrdm.yaml
+name: sd3_geneval_flowrdm_selection
+algorithm:
+  options:
+    flowrdm:
+      group_selection: true
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_flowrdm_selection

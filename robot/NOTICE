@@ -1,0 +1,36 @@
+FlowRDM, robot control
+The files in this directory are by the FlowRDM authors (2026) under the Apache License, Version 2.0 (../LICENSE),
+with the exceptions listed below.
+
+They run with the released code of FPO++, https://github.com/amazon-far/fpo-control at commit
+8f460e4415a2a6debfbeb689093f5e36140bd178. That code is not included: the user checks it out and sets it up.
+manipulation/apply_flowrdm.py writes a modified copy of its manipulation_experiments/finetune_online_rl.py into the
+user's checkout; neither the original nor the copy is distributed here.
+
+Files adapted from other projects (each carries a notice at its top):
+
+  isaaclab/train.py, isaaclab/evaluate.py
+      adapted from isaaclab_fpo/scripts/train.py of fpo-control at the commit above, which is adapted from Isaac Lab
+      (https://github.com/isaac-sim/IsaacLab), Copyright (c) 2022-2025, The Isaac Lab Project Developers,
+      BSD-3-Clause (licenses/IsaacLab-BSD-3-Clause.txt).
+  isaaclab/train_ppo.py, isaaclab/evaluate_ppo.py
+      adapted from scripts/rsl_rl/train.py and scripts/rsl_rl/play.py of BeyondMimic's whole_body_tracking
+      (https://github.com/HybridRobotics/whole_body_tracking) at commit cd65172032893724b445448818c34165846d847d,
+      MIT (licenses/whole_body_tracking-MIT.txt). Its train.py is adapted from Isaac Lab, Copyright (c) 2022-2024,
+      The Isaac Lab Project Developers, BSD-3-Clause.
+  isaaclab/common.py
+      refresh_relative_targets repeats the target computation of MotionCommand._update_command of
+      whole_body_tracking, MIT.
+  manipulation/flowrdm_hooks.py
+      FlowRDM.select_action and sampler_steps follow select_action and predict_action_chunk of
+      manipulation_experiments/src/flow_model.py of fpo-control at the commit above, so that the action buffers of
+      the released policy are filled as the released loop expects. The fpo-control repository states no licence for
+      its own code.
+  weights.py
+      manipulation_policy follows load_policy of manipulation_experiments/eval_checkpoint.py of fpo-control at the
+      commit above, so that a saved policy is built as the released evaluation builds it.
+  manipulation/evaluate.py
+      builds the environments as manipulation_experiments/finetune_online_rl.py of fpo-control at the commit above
+      builds them, and calls its _run_rollouts.
+
+Simulators, robot models, base policies and motion data are governed by their own licences and are not included.

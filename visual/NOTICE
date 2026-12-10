@@ -1,0 +1,28 @@
+DiffusionART
+Copyright 2026 DiffusionART contributors
+
+This project includes work derived from third-party projects.
+See THIRD_PARTY_NOTICES.md and the accompanying license files for attribution
+and applicable terms. Model weights and datasets are governed by their own
+licenses and are not covered by the project's Apache License, Version 2.0.
+
+FlowRDM
+This directory is DiffusionART at commit b51e6ecc9ec1c993144a0e21ec579b6dd062bd01 with FlowRDM added by the FlowRDM
+authors (2026), under the same Apache License, Version 2.0.
+
+Files added: src/visual_rl/flowrdm/, configs/flowrdm/, scripts/flowrdm/, tests/test_flowrdm.py,
+tests/test_flowrdm_weights.py, FLOWRDM.md, VERIFICATION.md.
+Files of DiffusionART that were changed (each carries a notice at its top): src/visual_rl/backends/sd3.py,
+src/visual_rl/backends/image_ddp.py, README.md (a pointer to FLOWRDM.md above the original text), NOTICE (this
+section).
+
+Video part (text-to-video on Wan2.2, video-to-video on Cosmos3). Files added: src/visual_rl/flowrdm/video/,
+src/visual_rl/backends/wan22.py, src/visual_rl/backends/cosmos3.py, src/visual_rl/models/wan22.py,
+src/visual_rl/models/wan22_assets.py, src/visual_rl/models/cosmos3.py, src/visual_rl/models/cosmos3_assets.py,
+src/visual_rl/rewards/physics.py, src/visual_rl/rewards/video_multi.py, src/visual_rl/rewards/hpsv3_frames.py,
+src/visual_rl/rewards/precision.py, configs/flowrdm/video/, scripts/flowrdm/video/, tests/test_flowrdm_video.py,
+VIDEO.md.
+Files of DiffusionART that were changed for the video part (each carries a notice at its top):
+src/visual_rl/backends/hunyuan.py, src/visual_rl/backends/hunyuan_fsdp.py, src/visual_rl/training/update.py,
+src/visual_rl/config.py, src/visual_rl/evaluation/video.py, src/visual_rl/train.py, src/visual_rl/registry.py,
+README.md (a pointer to VIDEO.md), THIRD_PARTY_NOTICES.md (one paragraph), NOTICE (this paragraph).

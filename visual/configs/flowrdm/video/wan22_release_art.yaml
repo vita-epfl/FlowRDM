@@ -1,0 +1,33 @@
+# Wan2.2 at its release setting: DiffusionART for the comparison of the preference table (FlowRDM over DiffusionART),
+# the linear kernel on the latent in the loop and with the settings of wan22_release_flowrdm.yaml.
+extends: _wan22_release.yaml
+name: wan22_release_art
+algorithm:
+  name: diffusionart
+  options:
+    restore_zero_signal: true
+    covariance:
+      reduction: unbiased
+      direction_mode: historical
+      scale_mode: unit_normalized_covariance
+      guidance_gain: 1.0
+      zero_signal_mode: exact
+    loss:
+      loss_space: velocity_linear_sigma
+      direction_normalization: rms
+      mask_space: velocity
+      velocity_mask_metric: scheduler_reference_metric
+      corrective_mask_enabled: true
+      q2_reference_sde_noise_level: 0.8
+      q2_reference_kl_threshold: 0.00001
+    updates_per_rollout: 4
+    flowrdm:
+      representation:
+        - {stream: latent}
+      kernel: linear
+      train_steps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+      train_samples_per_group: 8
+      share_windows: true
+      velocity_penalty: {target: 0.24, weight: 1.0, weight_min: 0.05, weight_max: 64.0, factor: 1.5}
+runtime:
+  output_dir: ${PAPER_VIDEO_OUTPUT_ROOT}/wan22_release_art

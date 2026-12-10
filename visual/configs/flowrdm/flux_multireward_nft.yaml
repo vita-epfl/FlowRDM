@@ -1,0 +1,5 @@
+# FLUX.1-dev, four rewards: DiffusionNFT, the FLUX recipe released with DiffusionART with the four-reward composite (Table 3).
+extends: ["../paper/image/flux_geneval_nft_ema.yaml", "_flux_multireward.yaml"]
+name: flux_multireward_nft
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/flux_multireward_nft

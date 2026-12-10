@@ -1,0 +1,27 @@
+# Wan2.2 with VideoReward: DiffusionNFT with the settings of the DiffusionART paper for HunyuanVideo
+# (configs/paper/video/hunyuan_nft_ema_721.yaml): 8 samples for each of 32 prompts on 32 GPUs, 240 updates.
+extends: _wan22_videoreward.yaml
+name: wan22_videoreward_nft
+algorithm:
+  name: diffusionnft
+  options:
+    advantage_epsilon: 0.0001
+    loss:
+      nft_beta: 1.0
+      adv_clip_max: 5.0
+      adv_mode: all
+      eps: 0.00001
+    old_policy:
+      mode: slow-ema
+      rate: 0.00125
+      maximum: 0.6
+sampling:
+  samples_per_prompt: 8
+  options:
+    train_timestep_count: 9
+    train_timestep_pool: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+training:
+  max_updates: 240
+runtime:
+  output_dir: ${PAPER_VIDEO_OUTPUT_ROOT}/wan22_videoreward_nft
+  checkpoint_every: 50

@@ -1,0 +1,16 @@
+# SD3.5-Medium, GenEval reward, design-space study (Table 1): DiT text + image features + latent, Gaussian kernel.
+# The image-stream entries are the hidden states of blocks 10 and 14 at noise level 0.65, pooled to 16 x 16 tokens.
+extends: ../sd3_geneval_flowrdm.yaml
+name: sd3_geneval_study_text_image_latent_gaussian
+algorithm:
+  options:
+    flowrdm:
+      representation:
+        - {stream: text, block: 6, noise_level: 0.65, tokens: clip, layer_norm: true}
+        - {stream: text, block: 8, noise_level: 0.50, tokens: clip, layer_norm: true}
+        - {stream: text, block: 12, noise_level: 0.80, tokens: clip, layer_norm: true}
+        - {stream: image, block: 10, noise_level: 0.65, grid: 16}
+        - {stream: image, block: 14, noise_level: 0.65, grid: 16}
+        - {stream: latent, weight: 1.6667}
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_study_text_image_latent_gaussian

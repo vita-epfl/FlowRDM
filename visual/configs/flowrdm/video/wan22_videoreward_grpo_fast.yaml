@@ -1,0 +1,24 @@
+# Wan2.2 with VideoReward: Flow-GRPO-Fast with the settings of the DiffusionART paper for HunyuanVideo
+# (configs/paper/video/hunyuan_fast_721.yaml): 8 samples for each of 32 prompts on 32 GPUs, 900 updates.
+extends: _wan22_videoreward.yaml
+name: wan22_videoreward_grpo_fast
+algorithm:
+  name: flow_grpo_fast
+  options:
+    advantage_epsilon: 0.0001
+    loss:
+      ratio_clip: 0.00001
+      advantage_clip: 5.0
+sampling:
+  samples_per_prompt: 8
+  options:
+    noise_level: 0.8
+    train_timestep_count: 2
+    train_timestep_pool: [0, 1, 2, 3, 4, 5]
+training:
+  max_updates: 900
+evaluation:
+  every_updates: 40
+runtime:
+  output_dir: ${PAPER_VIDEO_OUTPUT_ROOT}/wan22_videoreward_grpo_fast
+  checkpoint_every: 100

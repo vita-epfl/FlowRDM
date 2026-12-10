@@ -1,0 +1,6 @@
+extends: flux_pickscore.yaml
+name: flux-art-flash
+training:
+  timestep_selection: high_noise
+runtime:
+  output_dir: outputs/flux-art-flash

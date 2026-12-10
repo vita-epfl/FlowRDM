@@ -1,0 +1,14 @@
+# Fragment: FlowRDM on SD3.5-Medium, the options shared by the SD3.5 recipes of the paper.
+# The representation reads the prompt tokens in the text stream of the frozen transformer at blocks 6, 8 and 12 on the final
+# sample re-noised to 0.65, 0.5 and 0.8, plus the flattened latent at a tenth of the direction's energy.
+algorithm:
+  options:
+    flowrdm:
+      representation:
+        - {stream: text, block: 6, noise_level: 0.65, tokens: clip, layer_norm: true}
+        - {stream: text, block: 8, noise_level: 0.50, tokens: clip, layer_norm: true}
+        - {stream: text, block: 12, noise_level: 0.80, tokens: clip, layer_norm: true}
+        - {stream: latent, weight: 1.0}
+      kernel: gaussian
+      bandwidth_multiplier: 0.5
+      sampler_noise: 0.7

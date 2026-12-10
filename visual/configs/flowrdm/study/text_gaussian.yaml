@@ -1,0 +1,12 @@
+# SD3.5-Medium, GenEval reward, design-space study (Table 1): DiT text features, Gaussian kernel, no latent.
+extends: ../sd3_geneval_flowrdm.yaml
+name: sd3_geneval_study_text_gaussian
+algorithm:
+  options:
+    flowrdm:
+      representation:
+        - {stream: text, block: 6, noise_level: 0.65, tokens: clip, layer_norm: true}
+        - {stream: text, block: 8, noise_level: 0.50, tokens: clip, layer_norm: true}
+        - {stream: text, block: 12, noise_level: 0.80, tokens: clip, layer_norm: true}
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_study_text_gaussian

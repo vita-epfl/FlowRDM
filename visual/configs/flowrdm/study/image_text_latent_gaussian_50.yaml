@@ -1,0 +1,24 @@
+# SD3.5-Medium, GenEval reward, design-space study (Table 1): the twin of the adjoint row without the adjoint pass, 50 updates.
+# Image-stream blocks 10 and 14 and text-stream block 8, each at the noise levels 0, 0.5 and 0.9.
+extends: ../sd3_geneval_flowrdm.yaml
+name: sd3_geneval_study_image_text_latent_gaussian_50
+algorithm:
+  options:
+    flowrdm:
+      representation:
+        - {stream: image, block: 10, noise_level: 0.0, grid: 16}
+        - {stream: image, block: 10, noise_level: 0.5, grid: 16}
+        - {stream: image, block: 10, noise_level: 0.9, grid: 16}
+        - {stream: image, block: 14, noise_level: 0.0, grid: 16}
+        - {stream: image, block: 14, noise_level: 0.5, grid: 16}
+        - {stream: image, block: 14, noise_level: 0.9, grid: 16}
+        - {stream: text, block: 8, noise_level: 0.0, tokens: clip, layer_norm: true}
+        - {stream: text, block: 8, noise_level: 0.5, tokens: clip, layer_norm: true}
+        - {stream: text, block: 8, noise_level: 0.9, tokens: clip, layer_norm: true}
+        - {stream: latent, weight: 3.0}
+training:
+  max_updates: 50
+runtime:
+  output_dir: ${PAPER_OUTPUT_ROOT}/sd3_geneval_study_image_text_latent_gaussian_50
+  checkpoint_every: 50
+  checkpoint_at_updates: [50]

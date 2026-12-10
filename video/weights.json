@@ -1,0 +1,268 @@
+{
+ "format": 1,
+ "models": {
+  "wan22_release": {
+   "description": "Wan2.2-TI2V-5B after 24 FlowRDM updates at the setting of the Wan2.2 release: the transformer under the parameter names of the Wan2.2 release, and the 128 evaluation prompts",
+   "paper": "table 'Blind pairwise preference', row 'FlowRDM over Wan2.2'",
+   "recipe": "visual/configs/flowrdm/video/wan22_release_flowrdm.yaml",
+   "updates": 24,
+   "base": {
+    "repository": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e"
+   },
+   "license": "apache-2.0"
+  },
+  "cosmos3_nano": {
+   "description": "Cosmos3-Nano post-trained on simulated clips, the average of three runs after 32 updates each: the transformer in the layout of the base model's transformer folder",
+   "paper": "table 'Post-training of Cosmos3 on simulated clips', row 'Cosmos3-Nano + FlowRDM, three runs averaged'; best of eight",
+   "recipe": "visual/configs/flowrdm/video/cosmos3_nano_flowrdm.yaml, cosmos3_nano_latent.yaml, cosmos3_nano_art.yaml; video/world_model/average_weights.py",
+   "updates": 32,
+   "base": {
+    "repository": "nvidia/Cosmos3-Nano",
+    "revision": "cec9d585b8e12e5aae0d6508aea94b1f25a35b46"
+   },
+   "license": "openmdw-1.1 (https://openmdw.ai/license/1-1/)"
+  },
+  "cosmos3_super": {
+   "description": "Cosmos3-Super post-trained on simulated clips, the average of three runs after 8 updates each: the transformer in the layout of the base model's transformer folder",
+   "paper": "table 'Post-training of Cosmos3 on simulated clips', row 'Cosmos3-Super + FlowRDM, three runs averaged'; best of eight",
+   "recipe": "visual/configs/flowrdm/video/cosmos3_super_flowrdm.yaml, cosmos3_super_latent.yaml, cosmos3_super_art.yaml; video/world_model/average_weights.py",
+   "updates": 8,
+   "base": {
+    "repository": "nvidia/Cosmos3-Super",
+    "revision": "c516cd41d861c27be0589176f8f8ad9c518eab10"
+   },
+   "license": "openmdw-1.1 (https://openmdw.ai/license/1-1/)"
+  }
+ },
+ "files": [
+  {
+   "path": "wan22_release/flowrdm.safetensors",
+   "bytes": 19999235184,
+   "sha256": "9a4ed2218c61bb6ff84eea639072fde929e243b54c6ab56e2685aa17556dac00",
+   "model": "wan22_release"
+  },
+  {
+   "path": "wan22_release/evaluation_prompts.jsonl",
+   "bytes": 93716,
+   "sha256": "b6a60d28ab7d37d8ae76b73ddb698730a07323d611efc680cd1f29d4ac247ee4",
+   "model": "wan22_release"
+  },
+  {
+   "path": "wan22_release/LICENSE.txt",
+   "bytes": 11357,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "model": "wan22_release"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/config.json",
+   "bytes": 1383,
+   "sha256": "282862cf9c42a257dbd2f00e41b5ef65c3aacfb693ad1f8ab28b05a02e1b9ffe",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model.safetensors.index.json",
+   "bytes": 77219,
+   "sha256": "973dd142b8638a9ffa43a6ff34c1c42c0091b0f35078fa2b60ee8d598e8b4530",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model-00001-of-00006.safetensors",
+   "bytes": 5339839136,
+   "sha256": "080837dcdf4cb2ad057849aa0848e0a2b097a2afddf892bcc87ae2a33a499f1f",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model-00002-of-00006.safetensors",
+   "bytes": 5301854032,
+   "sha256": "073cd3fae5e11963679af87f7a8ca9984d1b4e4d6721df7034ebc283dff1a1ac",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model-00003-of-00006.safetensors",
+   "bytes": 5301854016,
+   "sha256": "ac5287b27265e6e4a2a82bdadcfd2c7c66a1c45ec9c086fa7a5f4772835662c7",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model-00004-of-00006.safetensors",
+   "bytes": 5360557560,
+   "sha256": "aaaad6a77b88160f9143a67a941006891187da7420238bc955a91b397113fb8a",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model-00005-of-00006.safetensors",
+   "bytes": 5360574104,
+   "sha256": "6ef89551a2b77e759c8373c8ea11ebcbd66f37a2c7e48a6b0041a920531bb41e",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_nano/averaged/transformer/diffusion_pytorch_model-00006-of-00006.safetensors",
+   "bytes": 3682750456,
+   "sha256": "d5820d5803c094771a1a9014a795530f12582035bd56436405e242e254a9113e",
+   "model": "cosmos3_nano"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/config.json",
+   "bytes": 1383,
+   "sha256": "7d4ade2f8cc05e8b2b505a0ed6260e8a0fb1027c5ee49bc9f0c854e895af682b",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model.safetensors.index.json",
+   "bytes": 136020,
+   "sha256": "0093e143c0b642de6937c2a9b38407cfcd85d74b3d7d87ea283a9b2801076ebd",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00001-of-00025.safetensors",
+   "bytes": 5321975440,
+   "sha256": "41e6d187bf835b0d81c61ae61592f4e8ffdea26361fab480bcd517fe8ca94a98",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00002-of-00025.safetensors",
+   "bytes": 5127647056,
+   "sha256": "0748fdd107ba6881980ecadb984cbfa242914443b5ae643a0f7d8b64e6094eec",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00003-of-00025.safetensors",
+   "bytes": 5326899248,
+   "sha256": "08435c4959185585ba403087effbf5f4ae46f717dba06508f465df0baa647940",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00004-of-00025.safetensors",
+   "bytes": 5326899280,
+   "sha256": "f4955a57be9a45455c433b3dba7c05f63f62f2625df7af8ef375c2b9d067c374",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00005-of-00025.safetensors",
+   "bytes": 5211512232,
+   "sha256": "dcad41e2d469f2f51376dfb4f84b30c7c5f996845256737b0a39fe1e7d9fa41c",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00006-of-00025.safetensors",
+   "bytes": 5326899216,
+   "sha256": "5762078862e67ccfb344da2bea3424a2749694281bd308ede1bc97822cc54742",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00007-of-00025.safetensors",
+   "bytes": 5326899264,
+   "sha256": "60e601a3b85b6329efc8f8225f09d1efc5ced1c7a5c70c6d98c00231954745d4",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00008-of-00025.safetensors",
+   "bytes": 5316392376,
+   "sha256": "576f4bf38d03395668a597a65cb6c19cf16dd63863a6d84a0a45718f651135f1",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00009-of-00025.safetensors",
+   "bytes": 5222019120,
+   "sha256": "842cea234505c9dec9538bb408395c3bd4c3b005e5bf48f425ad38c45f94b1b4",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00010-of-00025.safetensors",
+   "bytes": 5326899232,
+   "sha256": "1acdb59e507b9e0c3a7d25e7b095706f69b825184f1ee1ac8abd4bc2cee7ea3e",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00011-of-00025.safetensors",
+   "bytes": 5326899280,
+   "sha256": "c102e966605c502f7c0f32984fa703b0ad5845cef43274b63cf0972deb9cf8df",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00012-of-00025.safetensors",
+   "bytes": 5211512240,
+   "sha256": "dec5a91cf5cff8571a9c3a4c7bc3e5412cb8a99bb3ba98bcc06517a9838ae96c",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00013-of-00025.safetensors",
+   "bytes": 5326899232,
+   "sha256": "ec3efae052e4e073e9a71198f5c04eca981414ae03e585df6082d8c2fc6a8791",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00014-of-00025.safetensors",
+   "bytes": 5326899240,
+   "sha256": "549cd65de5305b5cbdd9312633297784a321998ad999b8b4b674cf462f17930b",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00015-of-00025.safetensors",
+   "bytes": 5316392376,
+   "sha256": "8b7c6c7e681ea93f347fcca19a2fdc1d7ee0c03969d6ad93f5b4e78ee6ce2495",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00016-of-00025.safetensors",
+   "bytes": 5222019128,
+   "sha256": "8bd699cbd6f653ae6c0cf1a4a197c5c1fb5eb4e8c3c49bf17764c56819d0b23c",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00017-of-00025.safetensors",
+   "bytes": 5326899240,
+   "sha256": "1b534c24d40901e431365d0001ca14b63c70059b9e322650f181097744c50267",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00018-of-00025.safetensors",
+   "bytes": 5326899264,
+   "sha256": "381233df20aaffa6cf316500185b30e364bec3befe960a0509336cfc9a17c79b",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00019-of-00025.safetensors",
+   "bytes": 5211512240,
+   "sha256": "c5d667af9fd582d32abf6e176932f550b47bac1372e18a5978eb59164637a83c",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00020-of-00025.safetensors",
+   "bytes": 5326899232,
+   "sha256": "1def2afafd55f8ab2dc5789efe4f60a4ed37eaebd13d89af543c0b02711477c4",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00021-of-00025.safetensors",
+   "bytes": 5326899256,
+   "sha256": "e62515e96a3eaac0f79907ad9883cefd06cbce51df2d1e028bd0797a1c8f8b29",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00022-of-00025.safetensors",
+   "bytes": 5316392352,
+   "sha256": "402041832338c1b1847a6fe0d591d0fee22a4bb3ad277c5cf4785e9eb0908bdb",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00023-of-00025.safetensors",
+   "bytes": 5222019120,
+   "sha256": "aca86c6fc75386c5a34c5776fbf1d3b81f753857b5482686fa8eca35e0481596",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00024-of-00025.safetensors",
+   "bytes": 4802590264,
+   "sha256": "fd0e177bc2b22f56a8602cce2525f3d1a0c7e8fd4bef74aa8e3fd157f55050f7",
+   "model": "cosmos3_super"
+  },
+  {
+   "path": "cosmos3_super/averaged/transformer/diffusion_pytorch_model-00025-of-00025.safetensors",
+   "bytes": 1614859704,
+   "sha256": "4c3a398a645b8131606ae2c3e179e721f1171080eb6db10b3cdcc6c8f6ce51c1",
+   "model": "cosmos3_super"
+  }
+ ]
+}
