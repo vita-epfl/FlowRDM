@@ -6,7 +6,7 @@
 
 Text-to-image &nbsp;·&nbsp; Video &nbsp;·&nbsp; Closed-loop driving &nbsp;·&nbsp; Robot control
 
-[![Paper: PDF](https://img.shields.io/badge/Paper-PDF-B31B1B?style=flat-square)](assets/paper/FlowRDM_arxiv.pdf)
+[![arXiv: 2612.16508](https://img.shields.io/badge/arXiv-2612.16508-B31B1B?style=flat-square)](https://arxiv.org/abs/2612.16508)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-216573?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
@@ -228,6 +228,22 @@ The repository is public: downloading from it needs no login.
 
 The README of each part lists its results with the recipe of every row, and its `VERIFICATION.md` records how the
 code was checked against the runs of the paper. [`CONTRIBUTING.md`](CONTRIBUTING.md) describes this form.
+
+## Citation
+
+```bibtex
+@misc{feng2026flowrdm,
+  title         = {Flow Model Post-Training as Representation Distribution Matching},
+  author        = {Lan Feng and Peter Karkus and Maximilian Igl and Yuxiao Chen and Daniel Dauner and
+                   Alexander Naumann and Jef Packer and Wenhao Ding and Xiangyu Chen and Alexandre Alahi and
+                   Boris Ivanovic and Marco Pavone},
+  year          = {2026},
+  eprint        = {2612.16508},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.16508}
+}
+```
 
 ## License and acknowledgement
 
