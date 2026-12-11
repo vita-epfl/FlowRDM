@@ -7,6 +7,7 @@
 Text-to-image &nbsp;·&nbsp; Video &nbsp;·&nbsp; Closed-loop driving &nbsp;·&nbsp; Robot control
 
 [![arXiv: 2612.16508](https://img.shields.io/badge/arXiv-2612.16508-B31B1B?style=flat-square)](https://arxiv.org/abs/2612.16508)
+[![Papers with Code: SOTA on Physics-IQ Verified](https://paperswithcode.co/api/v1/papers/2612.16508/leaderboard-badge.svg?eval=52912&live=1)](https://paperswithcode.co/api/v1/papers/2612.16508/leaderboard-badge-link?eval=52912)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-216573?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
